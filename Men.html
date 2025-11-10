@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clothes Shop - Men</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body class="Men">
+
+  <div class="scroll-progress"></div>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-3" href="index.html">K&K</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link fs-6 px-3 py-2" href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fs-6 px-3 py-2" href="women.html">Women</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fs-6 px-3 py-2" href="Men.html">Men</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fs-6 px-3 py-2" href="Kids.html">Kids</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fs-6 px-3 py-2" href="Registration.html">Registration</a>
+        </li>
+      </ul>
+
+      <div class="d-flex align-items-center gap-3">
+        <div class="nav-item">
+          <a class="nav-link fs-6 px-3 py-2 position-relative" href="cart.html">
+            <i class="bi bi-cart3"></i>
+            <span class="cart-badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="display: none;">0</span>
+          </a>
+        </div>
+
+        <div class="position-relative" style="max-width: 200px;">
+          <input type="text" id="globalSearch" class="form-control form-control-sm" placeholder="Search..." style="height: 38px;">
+          <div id="searchSuggestions" class="autocomplete-dropdown"></div>
+        </div>
+        <button class="theme-toggle btn btn-outline-dark btn-sm" style="height: 38px; white-space: nowrap; font-size: 14px;">
+          <span class="theme-icon">🌙</span>
+        </button>
+        <div class="datetime text-center ms-2">
+          <div class="date small"></div>
+          <div class="time small"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+  <div class="container-fluid mt-lg-4">
+    <div class="row">
+
+      <aside class="col-lg-3 col-md-4 sidebar px-sm-2">
+        <h3 class="mb-4">Categories</h3>
+        <ul class="sidebar-menu list-unstyled">
+          <li><a href="#" class="sidebar-link d-block py-2 px-3 mb-2 rounded">Shirts</a></li>
+          <li><a href="#" class="sidebar-link d-block py-2 px-3 mb-2 rounded">Pants</a></li>
+          <li><a href="#" class="sidebar-link d-block py-2 px-3 mb-2 rounded">Jackets</a></li>
+          <li><a href="#" class="sidebar-link d-block py-2 px-3 mb-2 rounded">T-Shirts</a></li>
+          <li><a href="#" class="sidebar-link d-block py-2 px-3 mb-2 rounded">Sweaters</a></li>
+          <li><a href="#" class="sidebar-link d-block py-2 px-3 mb-2 rounded">Shorts</a></li>
+          <li><a href="#" class="sidebar-link d-block py-2 px-3 mb-2 rounded">Suits</a></li>
+          <li><a href="#" class="sidebar-link d-block py-2 px-3 mb-2 rounded">Accessories</a></li>
+        </ul>
+
+        <div class="filters mt-5">
+          <h3 class="mb-4">Filters</h3>
+          
+          <div class="btn-group w-100 mb-4" role="group">
+            <button type="button" class="btn btn-outline-primary rounded-3" id="loadMoreBtn">Load More</button>
+            <button type="button" class="btn btn-outline-secondary rounded-3" onclick="filterProducts('expensive')">Premium</button>
+            <button type="button" class="btn btn-outline-success rounded-3" onclick="filterProducts('cheap')">Budget</button>
+          </div>
+          
+          <div class="filter-group mb-4">
+            <label class="form-label fw-bold">Price Range</label>
+            <input type="range" min="0" max="500" value="500" class="form-range price-slider">
+            <div class="price-values text-center fw-bold">$0 - $500</div>
+          </div>
+          
+          <div class="filter-group">
+            <label class="form-label fw-bold">Size</label>
+            <div class="size-options d-flex gap-2 flex-wrap">
+              <button class="size-btn btn btn-outline-secondary rounded-3">S</button>
+              <button class="size-btn btn btn-outline-secondary rounded-3">M</button>
+              <button class="size-btn btn btn-outline-secondary rounded-3">L</button>
+              <button class="size-btn btn btn-outline-secondary rounded-3">XL</button>
+              <button class="size-btn btn btn-outline-secondary rounded-3">XXL</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 p-3 border rounded">
+          <h5>Quick Contact</h5>
+          <button class="btn btn-sm btn-outline-primary w-100 copy-btn" data-text="men@clothesshop.com">
+            <i class="bi bi-clipboard"></i> Copy Men's Department Email
+          </button>
+        </div>
+
+        <div class="rating-widget mt-5 p-4 border rounded">
+          <h4>Rate Men's Collection</h4>
+          <div class="rating-stars my-3">
+            <span class="star" data-rating="1">★</span>
+            <span class="star" data-rating="2">★</span>
+            <span class="star" data-rating="3">★</span>
+            <span class="star" data-rating="4">★</span>
+            <span class="star" data-rating="5">★</span>
+          </div>
+          <p class="rating-text">Rating: <span id="rating-value">0</span>/5</p>
+        </div>
+      </aside>
+
+      <main class="col-lg-9 col-md-8 main-content py-lg-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2 class="page-title mb-0">Men's Collection</h2>
+        </div>
+
+        <img src="images/men.jpg" alt="men" class="round-img img-fluid mx-auto d-block mb-5 lazy">
+
+<section class="container my-5">
+  <h3 class="text-center mb-4">Featured Products</h3>
+  <div class="row">
+    <div class="col-md-8">
+      <img id="main-gallery-image" src="images/sweatpants.jpg" class="img-fluid rounded shadow lazy" alt="Main Product" style="height: 450px; width: 200%; object-fit: contain;">
+      <div class="product-description-box mt-3 p-3 bg-light rounded">
+        <h4 id="current-product-title">Comfort Sweatpants</h4>
+        <p id="current-product-description" class="mb-0">Premium cotton blend sweatpants with elastic waistband and adjustable drawstring. Perfect for lounging, workouts, or casual outings with their soft fabric and comfortable fit.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="gallery-thumbnails">
+        <img src="images/sweatpants.jpg" class="thumbnail img-thumbnail mb-2 active lazy" data-full="images/sweatpants.jpg" alt="Sweatpants"
+             data-title="Comfort Sweatpants" 
+             data-description="Premium cotton blend sweatpants with elastic waistband and adjustable drawstring. Perfect for lounging, workouts, or casual outings with their soft fabric and comfortable fit.">
+        
+        <img src="images/mockneck jacket.jpg" class="thumbnail img-thumbnail mb-2 lazy" data-full="images/mockneck jacket.jpg" alt="Mockneck Jacket"
+             data-title="Mockneck Jacket" 
+             data-description="Modern athletic jacket with high mock neck collar and moisture-wicking fabric. Features zippered pockets and ribbed cuffs for a secure fit during active wear.">
+        
+        <img src="images/cashmere jacket.jpg" class="thumbnail img-thumbnail mb-2 lazy" data-full="images/cashmere jacket.jpg" alt="Cashmere Jacket"
+             data-title="Cashmere Jacket" 
+             data-description="Luxurious cashmere blend jacket with notched lapel and interior lining. Offers exceptional warmth and sophisticated style for formal occasions and business settings.">
+        
+        <img src="images/Polo Shirt.jpg" class="thumbnail img-thumbnail mb-2 lazy" data-full="images/Polo Shirt.jpg" alt="Polo Shirt"
+             data-title="Classic Polo" 
+             data-description="Timeless pique cotton polo shirt with embroidered logo and three-button placket. Versatile enough for both casual Fridays and weekend outings with its crisp appearance.">
+        
+        <img src="images/Men jeans.jpg" class="thumbnail img-thumbnail mb-2 lazy" data-full="images/Men jeans.jpg" alt="Jeans"
+             data-title="Classic Jeans" 
+             data-description="Durable denim jeans with classic straight fit and five-pocket design. Made from stretch cotton for all-day comfort while maintaining their shape through multiple wears.">
+        
+        <img src="images/Baggy Shorts.jpg" class="thumbnail img-thumbnail mb-2 lazy" data-full="images/Baggy Shorts.jpg" alt="Baggy Shorts"
+             data-title="Baggy Shorts" 
+             data-description="Comfortable cargo shorts with multiple pockets and relaxed fit. Ideal for summer activities with their lightweight fabric and practical storage options.">
+      </div>
+    </div>
+  </div>
+  <p class="text-muted text-center mt-2">Click thumbnails or use arrow keys to navigate</p>
+</section>
+
+        <section class="products-grid">
+          <div class="card-group mb-md-3">
+            <div class="row g-4">
+              <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="product-card card h-100 border-0 shadow-sm">
+                  <div class="position-relative">
+                    <img src="images/sweatpants.jpg" alt="Sweatpants" class="product-img card-img-top lazy">
+                    <span class="product-badge">SALE</span>
+                  </div>
+                  <div class="card-body d-flex flex-column">
+                    <h3 class="product-name card-title">Comfort Sweatpants</h3>
+                    <p class="product-description card-text">Ultimate comfort and casual style for everyday wear</p>
+                    <p class="product-price card-text fw-bold text-success">$39.99</p>
+                    <button class="btn-add-to-cart btn mt-auto">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="product-card card h-100 border-0 shadow-sm">
+                  <div class="position-relative">
+                    <img src="images/mockneck jacket.jpg" alt="Mockneck Jacket" class="product-img card-img-top lazy">
+                    <span class="product-badge">NEW</span>
+                  </div>
+                  <div class="card-body d-flex flex-column">
+                    <h3 class="product-name card-title">Mockneck Jacket</h3>
+                    <p class="product-description card-text">Sleek and modern design with a high collar</p>
+                    <p class="product-price card-text fw-bold text-success">$89.99</p>
+                    <button class="btn-add-to-cart btn mt-auto">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="product-card card h-100 border-0 shadow-sm">
+                  <img src="images/cashmere jacket.jpg" alt="Cashmere Jacket" class="product-img card-img-top lazy">
+                  <div class="card-body d-flex flex-column">
+                    <h3 class="product-name card-title">Cashmere Jacket</h3>
+                    <p class="product-description card-text">Offers timeless style and ultimate comfort</p>
+                    <p class="product-price card-text fw-bold text-success">$129.99</p>
+                    <button class="btn-add-to-cart btn mt-auto">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="product-card card h-100 border-0 shadow-sm">
+                  <img src="images/Polo Shirt.jpg" alt="Polo Shirt" class="product-img card-img-top lazy">
+                  <div class="card-body d-flex flex-column">
+                    <h3 class="product-name card-title">Classic Polo</h3>
+                    <p class="product-description card-text">Versatile with a smart-casual look</p>
+                    <p class="product-price card-text fw-bold text-success">$45.99</p>
+                    <button class="btn-add-to-cart btn mt-auto">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="product-card card h-100 border-0 shadow-sm">
+                  <div class="position-relative">
+                    <img src="images/black t-shirt.jpg" alt="Black T-shirt" class="product-img card-img-top lazy">
+                    <span class="product-badge">BEST</span>
+                  </div>
+                  <div class="card-body d-flex flex-column">
+                    <h3 class="product-name card-title">Black T-shirt</h3>
+                    <p class="product-description card-text">Essential basic t-shirt for everyday wear</p>
+                    <p class="product-price card-text fw-bold text-success">$24.99</p>
+                    <button class="btn-add-to-cart btn mt-auto">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="product-card card h-100 border-0 shadow-sm">
+                  <img src="images/Men jeans.jpg" alt="Jeans" class="product-img card-img-top lazy">
+                  <div class="card-body d-flex flex-column">
+                    <h3 class="product-name card-title">Classic Jeans</h3>
+                    <p class="product-description card-text">Timeless design for everyday comfortable wear</p>
+                    <p class="product-price card-text fw-bold text-success">$59.99</p>
+                    <button class="btn-add-to-cart btn mt-auto">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="product-card card h-100 border-0 shadow-sm">
+                  <img src="images/Baggy Shorts.jpg" alt="Baggy Shorts" class="product-img card-img-top lazy">
+                  <div class="card-body d-flex flex-column">
+                    <h3 class="product-name card-title">Baggy Shorts</h3>
+                    <p class="product-description card-text">Perfect fit for comfort and movement</p>
+                    <p class="product-price card-text fw-bold text-success">$34.99</p>
+                    <button class="btn-add-to-cart btn mt-auto">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="product-card card h-100 border-0 shadow-sm">
+                  <div class="position-relative">
+                    <img src="images/Oxford Shirt.jpg" alt="Oxford Shirt" class="product-img card-img-top lazy">
+                    <span class="product-badge">NEW</span>
+                  </div>
+                  <div class="card-body d-flex flex-column">
+                    <h3 class="product-name card-title">Oxford Shirt</h3>
+                    <p class="product-description card-text">Perfect for both work and leisure occasions</p>
+                    <p class="product-price card-text fw-bold text-success">$55.99</p>
+                    <button class="btn-add-to-cart btn mt-auto">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="container my-5 text-center">
+          <button id="loadMoreMen" class="btn btn-primary btn-lg">
+            <i class="bi bi-plus-circle"></i> Load More Products
+          </button>
+          <div id="additionalMenProducts" class="row mt-4"></div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <footer class="footer-bg py-4 mt-5">
+    <div class="container text-center">
+      <p class="mb-0 fs-5">© 2025 Clothes Shop | Created by Abilmansur & Kairat</p>
+
+      <button class="btn btn-sm btn-outline-secondary mt-2 copy-btn" data-text="© 2025 Clothes Shop | Created by Abilmansur & Kairat">
+        <i class="bi bi-clipboard"></i> Copy Footer Text
+      </button>
+    </div>
+  </footer>
+
+  <div id="toastContainer" class="toast-container"></div>
+<script>
+document.getElementById('loadMoreMen').addEventListener('click', function() {
+  const grid = document.querySelector('.products-grid');
+  grid.classList.add('show-all'); 
+
+  this.style.display = 'none';
+});
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/advanced-features.js"></script>
+  <script src="js/script.js"></script>
+  <script src="cart.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clothes Shop - Kids</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+</head>
+<body class="Kids">
+
+  <div class="scroll-progress"></div>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-3" href="index.html">K&K</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link fs-6 px-3 py-2" href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fs-6 px-3 py-2" href="women.html">Women</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fs-6 px-3 py-2" href="Men.html">Men</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fs-6 px-3 py-2" href="Kids.html">Kids</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fs-6 px-3 py-2" href="Registration.html">Registration</a>
+        </li>
+      </ul>
+
+      <div class="d-flex align-items-center gap-3">
+        <div class="nav-item">
+          <a class="nav-link fs-6 px-3 py-2 position-relative" href="cart.html">
+            <i class="bi bi-cart3"></i>
+            <span class="cart-badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="display: none;">0</span>
+          </a>
+        </div>
+        <div class="position-relative" style="max-width: 200px;">
+          <input type="text" id="globalSearch" class="form-control form-control-sm" placeholder="Search..." style="height: 38px;">
+          <div id="searchSuggestions" class="autocomplete-dropdown"></div>
+        </div>
+
+        <button class="theme-toggle btn btn-outline-dark btn-sm" style="height: 38px; white-space: nowrap; font-size: 14px;">
+          <span class="theme-icon">🌙</span>
+        </button>
+        <div class="datetime text-center ms-2">
+          <div class="date small"></div>
+          <div class="time small"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+  <div class="container-fluid mt-lg-4">
+    <div class="row">
+      <aside class="col-lg-3 col-md-4 sidebar px-sm-2">
+        <h3 class="mb-4">Categories</h3>
+        <ul class="sidebar-menu list-unstyled">
+          <li><a href="#" class="sidebar-link d-block py-2 px-3 mb-2 rounded">Boys Clothing</a></li>
+          <li><a href="#" class="sidebar-link d-block py-2 px-3 mb-2 rounded">Girls Clothing</a></li>
+          <li><a href="#" class="sidebar-link d-block py-2 px-3 mb-2 rounded">Baby Clothes</a></li>
+          <li><a href="#" class="sidebar-link d-block py-2 px-3 mb-2 rounded">School Uniforms</a></li>
+          <li><a href="#" class="sidebar-link d-block py-2 px-3 mb-2 rounded">Party Wear</a></li>
+          <li><a href="#" class="sidebar-link d-block py-2 px-3 mb-2 rounded">Shoes</a></li>
+          <li><a href="#" class="sidebar-link d-block py-2 px-3 mb-2 rounded">Accessories</a></li>
+          <li><a href="#" class="sidebar-link d-block py-2 px-3 mb-2 rounded">Toys</a></li>
+        </ul>
+
+        <div class="filters mt-5">
+          <h3 class="mb-4">Filters</h3>
+          
+          <div class="btn-group w-100 mb-4" role="group">
+            <button type="button" class="btn btn-outline-primary rounded-3" id="loadMoreBtn">Load More</button>
+            <button type="button" class="btn btn-outline-secondary rounded-3" onclick="filterProducts('new')">New Arrivals</button>
+            <button type="button" class="btn btn-outline-success rounded-3" onclick="filterProducts('cheap')">Under $30</button>
+          </div>
+          
+          <div class="filter-group mb-4">
+            <label class="form-label fw-bold">Age Group</label>
+            <div class="size-options d-flex gap-2 flex-wrap">
+              <button class="size-btn btn btn-outline-secondary rounded-3">0-2Y</button>
+              <button class="size-btn btn btn-outline-secondary rounded-3">3-5Y</button>
+              <button class="size-btn btn btn-outline-secondary rounded-3">6-8Y</button>
+              <button class="size-btn btn btn-outline-secondary rounded-3">9-12Y</button>
+            </div>
+          </div>
+          
+          <div class="filter-group">
+            <label class="form-label fw-bold">Price Range</label>
+            <input type="range" min="0" max="100" value="100" class="form-range price-slider">
+            <div class="price-values text-center fw-bold">$0 - $100</div>
+          </div>
+        </div>
+
+        <div class="mt-4 p-3 border rounded">
+          <h5>Quick Contact</h5>
+          <button class="btn btn-sm btn-outline-primary w-100 copy-btn" data-text="kids@clothesshop.com">
+            <i class="bi bi-clipboard"></i> Copy Kids Department Email
+          </button>
+        </div>
+
+        <div class="rating-widget mt-5 p-4 border rounded">
+          <h4>Rate Kids Collection</h4>
+          <div class="rating-stars my-3">
+            <span class="star" data-rating="1">★</span>
+            <span class="star" data-rating="2">★</span>
+            <span class="star" data-rating="3">★</span>
+            <span class="star" data-rating="4">★</span>
+            <span class="star" data-rating="5">★</span>
+          </div>
+          <p class="rating-text">Rating: <span id="rating-value">0</span>/5</p>
+        </div>
+      </aside>
+
+      <main class="col-lg-9 col-md-8 main-content py-lg-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2 class="page-title mb-0">Kid's Collection</h2>
+        </div>
+
+        <img src="images/kids.jpg" alt="Kids" class="round-img img-fluid mx-auto d-block mb-5 lazy">
+
+<section class="container my-5">
+  <h3 class="text-center mb-4">Featured Products</h3>
+  <div class="row">
+    <div class="col-md-8">
+      <img id="main-gallery-image" src="images/cotton flanel shirt.jpg" class="img-fluid rounded shadow lazy" alt="Main Product" style="height: 450px; width: 100%; object-fit: contain;">
+      <div class="product-description-box mt-3 p-3 bg-light rounded">
+        <h4 id="current-product-title">Cotton Flanel Shirt</h4>
+        <p id="current-product-description" class="mb-0">Soft brushed cotton flannel shirt with classic plaid pattern and comfortable fit. Perfect for layering during cooler days, featuring durable stitching and kid-friendly design.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="gallery-thumbnails">
+        <img src="images/cotton flanel shirt.jpg" class="thumbnail img-thumbnail mb-2 active lazy" data-full="images/cotton flanel shirt.jpg" alt="Flanel Shirt"
+             data-title="Cotton Flanel Shirt" 
+             data-description="Soft brushed cotton flannel shirt with classic plaid pattern and comfortable fit. Perfect for layering during cooler days, featuring durable stitching and kid-friendly design.">
+        
+        <img src="images/cotton sweater.jpg" class="thumbnail img-thumbnail mb-2 lazy" data-full="images/cotton sweater.jpg" alt="Cotton Sweater"
+             data-title="Cotton Sweater" 
+             data-description="Cozy ribbed-knit sweater made from 100% soft cotton. Features a comfortable crew neck and stretchy fabric that allows for active movement while keeping kids warm.">
+        
+        <img src="images/kids suit.jpg" class="thumbnail img-thumbnail mb-2 lazy" data-full="images/kids suit.jpg" alt="Kids Suit"
+             data-title="Formal Suit" 
+             data-description="Adorable two-piece suit set with matching trousers and blazer. Perfect for special occasions like weddings, photoshoots, or formal events with its tailored fit.">
+        
+        <img src="images/cotton dress.jpg" class="thumbnail img-thumbnail mb-2 lazy" data-full="images/cotton dress.jpg" alt="Cotton Dress"
+             data-title="Cotton Dress" 
+             data-description="Charming A-line dress with floral print and comfortable elastic smocking at the back. Made from breathable cotton that's gentle on sensitive skin and perfect for playdates.">
+        
+        <img src="images/hooded sweatshirt.jpg" class="thumbnail img-thumbnail mb-2 lazy" data-full="images/hooded sweatshirt.jpg" alt="Hooded Sweatshirt"
+             data-title="Hooded Sweatshirt" 
+             data-description="Warm fleece-lined hoodie with front pocket and adjustable drawstrings. Features fun graphic prints and soft interior that kids love for everyday comfort and style.">
+        
+        <img src="images/leggins.jpg" class="thumbnail img-thumbnail mb-2 lazy" data-full="images/leggins.jpg" alt="Leggings"
+             data-title="Comfort Leggings" 
+             data-description="Stretchy cotton-spandex blend leggings with elastic waistband. Perfect for active kids with their durable construction and freedom of movement for running and playing.">
+      </div>
+    </div>
+  </div>
+  <p class="text-muted text-center mt-2">Click thumbnails or use arrow keys to navigate</p>
+</section>
+
+
+<section class="products-grid">
+  <div class="card-group mb-md-3">
+    <div class="row g-4">
+      <div class="col-xl-3 col-lg-4 col-md-6">
+        <div class="product-card card h-100 border-0 shadow-sm">
+           <div class="position-relative">
+             <img src="images/cotton flanel shirt.jpg" alt="Cotton Flanel Shirt" class="product-img card-img-top lazy">
+                <span class="product-badge">NEW</span>
+                  </div>
+                <div class="card-body d-flex flex-column">
+                    <h3 class="product-name card-title">Cotton Flanel Shirt</h3>
+                    <p class="product-description card-text">Comfortable for everyday wear or layering during cooler days</p>
+                    <p class="product-price card-text fw-bold text-success">$29.99</p>
+                    <button class="btn-add-to-cart btn mt-auto">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+
+ <div class="col-xl-3 col-lg-4 col-md-6">
+    <div class="product-card card h-100 border-0 shadow-sm">
+      <img src="images/cotton sweater.jpg" alt="Cotton Sweater" class="product-img card-img-top lazy">
+         <div class="card-body d-flex flex-column">
+                    <h3 class="product-name card-title">Cotton Sweater</h3>
+                    <p class="product-description card-text">Ideal for cooler days while staying comfortable and warm</p>
+                    <p class="product-price card-text fw-bold text-success">$34.99</p>
+                    <button class="btn-add-to-cart btn mt-auto">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+
+  <div class="col-xl-3 col-lg-4 col-md-6">
+    <div class="product-card card h-100 border-0 shadow-sm">
+      <div class="position-relative">
+        <img src="images/kids suit.jpg" alt="Suit" class="product-img card-img-top lazy">
+          <span class="product-badge">BEST</span>
+      </div>
+       <div class="card-body d-flex flex-column">
+         <h3 class="product-name card-title">Formal Suit</h3>
+          <p class="product-description card-text">Perfect for special occasions and celebrations</p>
+            <p class="product-price card-text fw-bold text-success">$49.99</p>
+               <button class="btn-add-to-cart btn mt-auto">Add to Cart</button>
+       </div>
+    </div>
+  </div>
+
+              <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="product-card card h-100 border-0 shadow-sm">
+                  <img src="images/kid jeans.jpg" alt="Jeans" class="product-img card-img-top lazy">
+                  <div class="card-body d-flex flex-column">
+                    <h3 class="product-name card-title">Kids Jeans</h3>
+                    <p class="product-description card-text">Durable and comfy with a classic fit for active kids</p>
+                    <p class="product-price card-text fw-bold text-success">$24.99</p>
+                    <button class="btn-add-to-cart btn mt-auto">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="product-card card h-100 border-0 shadow-sm">
+                  <div class="position-relative">
+                    <img src="images/cotton dress.jpg" alt="Cotton Dress" class="product-img card-img-top lazy">
+                    <span class="product-badge">NEW</span>
+                  </div>
+                  <div class="card-body d-flex flex-column">
+                    <h3 class="product-name card-title">Cotton Dress</h3>
+                    <p class="product-description card-text">Simple, light and breathable for everyday play</p>
+                    <p class="product-price card-text fw-bold text-success">$32.99</p>
+                    <button class="btn-add-to-cart btn mt-auto">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="product-card card h-100 border-0 shadow-sm">
+                  <img src="images/leggins.jpg" alt="Leggins" class="product-img card-img-top lazy">
+                  <div class="card-body d-flex flex-column">
+                    <h3 class="product-name card-title">Comfort Leggings</h3>
+                    <p class="product-description card-text">Stretchy and soft for maximum movement and comfort</p>
+                    <p class="product-price card-text fw-bold text-success">$18.99</p>
+                    <button class="btn-add-to-cart btn mt-auto">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="product-card card h-100 border-0 shadow-sm">
+                  <img src="images/hooded sweatshirt.jpg" alt="Hooded Sweatshirt" class="product-img card-img-top lazy">
+                  <div class="card-body d-flex flex-column">
+                    <h3 class="product-name card-title">Hooded Sweatshirt</h3>
+                    <p class="product-description card-text">Cozy with a hood for extra warmth and style</p>
+                    <p class="product-price card-text fw-bold text-success">$27.99</p>
+                    <button class="btn-add-to-cart btn mt-auto">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+
+  <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="product-card card h-100 border-0 shadow-sm">
+                  <div class="position-relative">
+                    <img src="images/Polo Jumper.jpg" alt="Polo Jumper" class="product-img card-img-top lazy">
+                    <span class="product-badge">SALE</span>
+                  </div>
+                  <div class="card-body d-flex flex-column">
+                    <h3 class="product-name card-title">Polo Jumper</h3>
+                    <p class="product-description card-text">Soft and stylish for school or casual outings</p>
+                    <p class="product-price card-text fw-bold text-success">$31.99</p>
+                    <button class="btn-add-to-cart btn mt-auto">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+  <section class="container my-5 text-center">
+    <button id="loadMoreKids" class="btn btn-primary btn-lg">
+      <i class="bi bi-plus-circle"></i> Load More Products
+       </button>
+        <div id="additionalKidsProducts" class="row mt-4"></div>
+       </section>
+      </main>
+    </div>
+  </div>
+
+  <footer class="footer-bg py-4 mt-5">
+    <div class="container text-center">
+      <p class="mb-0 fs-5">© 2025 Clothes Shop | Created by Abilmansur & Kairat</p>
+
+      <button class="btn btn-sm btn-outline-secondary mt-2 copy-btn" data-text="© 2025 Clothes Shop | Created by Abilmansur & Kairat">
+        <i class="bi bi-clipboard"></i> Copy Footer Text
+      </button>
+    </div>
+  </footer>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+<script>
+document.getElementById('loadMoreKids').addEventListener('click', function() {
+  const grid = document.querySelector('.products-grid');
+  grid.classList.add('show-all'); 
+
+  this.style.display = 'none';
+});
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/advanced-features.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

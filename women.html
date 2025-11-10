@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clothes Shop - Women</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+</head>
+<body class="women">
+
+  <div class="scroll-progress"></div>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-3" href="index.html">K&K</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link fs-6 px-3 py-2" href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fs-6 px-3 py-2" href="women.html">Women</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fs-6 px-3 py-2" href="Men.html">Men</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fs-6 px-3 py-2" href="Kids.html">Kids</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fs-6 px-3 py-2" href="Registration.html">Registration</a>
+        </li>
+      </ul>
+
+      <div class="d-flex align-items-center gap-3">
+        <div class="nav-item">
+          <a class="nav-link fs-6 px-3 py-2 position-relative" href="cart.html">
+            <i class="bi bi-cart3"></i>
+            <span class="cart-badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="display: none;">0</span>
+          </a>
+        </div>
+
+        <div class="position-relative" style="max-width: 200px;">
+          <input type="text" id="globalSearch" class="form-control form-control-sm" placeholder="Search..." style="height: 38px;">
+          <div id="searchSuggestions" class="autocomplete-dropdown"></div>
+        </div>
+
+        <button class="theme-toggle btn btn-outline-dark btn-sm" style="height: 38px; white-space: nowrap; font-size: 14px;">
+          <span class="theme-icon">🌙</span>
+        </button>
+
+        <div class="datetime text-center ms-2">
+          <div class="date small"></div>
+          <div class="time small"></div>
+        </div>  
+              
+      </div>
+    </div>
+  </div>
+</nav>
+
+  <div class="container-fluid mt-lg-4">
+    <div class="row">
+      <aside class="col-lg-3 col-md-4 sidebar px-sm-2">
+        <h3 class="mb-4">Categories</h3>
+        <ul class="sidebar-menu list-unstyled">
+          <li><a href="#" class="sidebar-link d-block py-2 px-3 mb-2 rounded">Dresses</a></li>
+          <li><a href="#" class="sidebar-link d-block py-2 px-3 mb-2 rounded">Tops & Blouses</a></li>
+          <li><a href="#" class="sidebar-link d-block py-2 px-3 mb-2 rounded">Pants & Jeans</a></li>
+          <li><a href="#" class="sidebar-link d-block py-2 px-3 mb-2 rounded">Skirts</a></li>
+          <li><a href="#" class="sidebar-link d-block py-2 px-3 mb-2 rounded">Outerwear</a></li>
+          <li><a href="#" class="sidebar-link d-block py-2 px-3 mb-2 rounded">Accessories</a></li>
+          <li><a href="#" class="sidebar-link d-block py-2 px-3 mb-2 rounded">Shoes</a></li>
+          <li><a href="#" class="sidebar-link d-block py-2 px-3 mb-2 rounded">Bags</a></li>
+        </ul>
+
+        <div class="filters mt-5">
+          <h3 class="mb-4">Filters</h3>
+          
+          <div class="btn-group w-100 mb-4" role="group">
+            <button type="button" class="btn btn-outline-primary rounded-3" id="loadMoreBtn">Load More</button>
+            <button type="button" class="btn btn-outline-secondary rounded-3" onclick="filterProducts('new')">New Arrivals</button>
+            <button type="button" class="btn btn-outline-success rounded-3" onclick="filterProducts('cheap')">Under $50</button>
+          </div>
+          
+          <div class="filter-group mb-4">
+            <label class="form-label fw-bold">Price Range</label>
+            <input type="range" min="0" max="500" value="500" class="form-range price-slider">
+            <div class="price-values text-center fw-bold">$0 - $500</div>
+          </div>
+          
+          <div class="filter-group">
+            <label class="form-label fw-bold">Size</label>
+            <div class="size-options d-flex gap-2 flex-wrap">
+              <button class="size-btn btn btn-outline-secondary rounded-3">XS</button>
+              <button class="size-btn btn btn-outline-secondary rounded-3">S</button>
+              <button class="size-btn btn btn-outline-secondary rounded-3">M</button>
+              <button class="size-btn btn btn-outline-secondary rounded-3">L</button>
+              <button class="size-btn btn btn-outline-secondary rounded-3">XL</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 p-3 border rounded">
+          <h5>Quick Contact</h5>
+          <button class="btn btn-sm btn-outline-primary w-100 copy-btn" data-text="women@clothesshop.com">
+            <i class="bi bi-clipboard"></i> Copy Women's Department Email
+          </button>
+        </div>
+
+        <div class="rating-widget mt-5 p-4 border rounded">
+          <h4>Rate Women's Collection</h4>
+          <div class="rating-stars my-3">
+            <span class="star" data-rating="1">★</span>
+            <span class="star" data-rating="2">★</span>
+            <span class="star" data-rating="3">★</span>
+            <span class="star" data-rating="4">★</span>
+            <span class="star" data-rating="5">★</span>
+          </div>
+          <p class="rating-text">Rating: <span id="rating-value">0</span>/5</p>
+        </div>
+      </aside>
+
+      <main class="col-lg-9 col-md-8 main-content py-lg-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2 class="page-title mb-0">Women's Collection</h2>
+        </div>
+
+        <img src="images/women.jpg" alt="Women" class="round-img img-fluid mx-auto d-block mb-5 lazy">
+
+<section class="container my-5">
+  <h3 class="text-center mb-4">Featured Products</h3>
+  <div class="row">
+    <div class="col-md-8">
+      <img id="main-gallery-image" src="images/dress.jpg" class="img-fluid rounded shadow lazy" alt="Main Product" style="height: 450px; width: 200%; object-fit: contain;">
+      <div class="product-description-box mt-3 p-3 bg-light rounded">
+        <h4 id="current-product-title">Velvet Dress</h4>
+        <p id="current-product-description" class="mb-0">Elegant knee-length dress crafted from luxurious crushed velvet in a deep burgundy hue. Features a flattering A-line silhouette, long sleeves, and a chic keyhole neckline for a touch of sophistication. Perfect for evening parties, romantic dinners, and special occasions.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="gallery-thumbnails">
+        <img src="images/dress.jpg" class="thumbnail img-thumbnail mb-2 active lazy" data-full="images/dress.jpg" alt="Dress" 
+             data-title="Velvet Dress" 
+             data-description="Elegant knee-length dress crafted from luxurious crushed velvet in a deep burgundy hue. Features a flattering A-line silhouette, long sleeves, and a chic keyhole neckline for a touch of sophistication. Perfect for evening parties, romantic dinners, and special occasions.">
+        
+        <img src="images/skirt.jpg" class="thumbnail img-thumbnail mb-2 lazy" data-full="images/skirt.jpg" alt="Skirt"
+             data-title="Summer Skirt" 
+             data-description="Lightweight A-line skirt with floral pattern and comfortable elastic waistband. Perfect for warm weather, made from breathable cotton blend that keeps you cool and stylish.">
+        
+        <img src="images/blouse.jpg" class="thumbnail img-thumbnail mb-2 lazy" data-full="images/blouse.jpg" alt="Blouse"
+             data-title="Silk Blouse" 
+             data-description="Luxurious silk blouse with delicate button details and relaxed fit. Features French cuffs and a sophisticated collar, ideal for both office wear and elegant evenings out.">
+        
+        <img src="images/coat.jpg" class="thumbnail img-thumbnail mb-2 lazy" data-full="images/coat.jpg" alt="Coat"
+             data-title="Winter Coat" 
+             data-description="Premium wool blend coat with thermal lining and fashionable belt. Designed to keep you warm in cold weather while maintaining a chic, sophisticated appearance with its tailored cut.">
+        
+        <img src="images/handbag.jpg" class="thumbnail img-thumbnail mb-2 lazy" data-full="images/handbag.jpg" alt="Handbag"
+             data-title="Designer Handbag" 
+             data-description="Chic leather handbag with multiple compartments and adjustable strap. Features gold-tone hardware and secure zip closure, combining practicality with high-fashion design.">
+        
+        <img src="images/heels.jpg" class="thumbnail img-thumbnail mb-2 lazy" data-full="images/heels.jpg" alt="Heels"
+             data-title="Elegant Heels" 
+             data-description="Sophisticated high heels with comfortable cushioning and sturdy block heel. Perfect for extended wear at events, featuring a classic design that complements any outfit.">
+      </div>
+    </div>
+  </div>
+  <p class="text-muted text-center mt-2">Click thumbnails or use arrow keys to navigate</p>
+</section>
+
+        <section class="products-grid">
+          <div class="card-group mb-md-3">
+            <div class="row g-4">
+              <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="product-card card h-100 border-0 shadow-sm">
+                  <div class="position-relative">
+                    <img src="images/dress.jpg" alt="Dress" class="product-img card-img-top lazy">
+                    <span class="product-badge">NEW</span>
+                  </div>
+                  <div class="card-body d-flex flex-column">
+                    <h3 class="product-name card-title">Velvet Dress</h3>
+                    <p class="product-description card-text">Perfect for evening parties and special occasions with luxurious velvet design</p>
+                    <p class="product-price card-text fw-bold text-success">$89.99</p>
+                    <button class="btn-add-to-cart btn mt-auto">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="product-card card h-100 border-0 shadow-sm">
+                  <img src="images/skirt.jpg" alt="Skirt" class="product-img card-img-top lazy">
+                  <div class="card-body d-flex flex-column">
+                    <h3 class="product-name card-title">Summer Skirt</h3>
+                    <p class="product-description card-text">Light and stylish perfect for warm weather</p>
+                    <p class="product-price card-text fw-bold text-success">$45.99</p>
+                    <button class="btn-add-to-cart btn mt-auto">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="product-card card h-100 border-0 shadow-sm">
+                  <div class="position-relative">
+                    <img src="images/blouse.jpg" alt="Blouse" class="product-img card-img-top lazy">
+                    <span class="product-badge">SALE</span>
+                  </div>
+                  <div class="card-body d-flex flex-column">
+                    <h3 class="product-name card-title">Silk Blouse</h3>
+                    <p class="product-description card-text">Elegant and soft material with comfortable fit</p>
+                    <p class="product-price card-text fw-bold text-success">$65.99</p>
+                    <button class="btn-add-to-cart btn mt-auto">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="product-card card h-100 border-0 shadow-sm">
+                  <img src="images/coat.jpg" alt="Coat" class="product-img card-img-top lazy">
+                  <div class="card-body d-flex flex-column">
+                    <h3 class="product-name card-title">Winter Coat</h3>
+                    <p class="product-description card-text">Stay warm and fashionable during cold seasons</p>
+                    <p class="product-price card-text fw-bold text-success">$120.99</p>
+                    <button class="btn-add-to-cart btn mt-auto">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="product-card card h-100 border-0 shadow-sm">
+                  <img src="images/suit.jpg" alt="Office Suit" class="product-img card-img-top lazy">
+                  <div class="card-body d-flex flex-column">
+                    <h3 class="product-name card-title">Office Suit</h3>
+                    <p class="product-description card-text">Perfect for work and business meetings</p>
+                    <p class="product-price card-text fw-bold text-success">$95.99</p>
+                    <button class="btn-add-to-cart btn mt-auto">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="product-card card h-100 border-0 shadow-sm">
+                  <img src="images/jeans.jpg" alt="Jeans" class="product-img card-img-top lazy">
+                  <div class="card-body d-flex flex-column">
+                    <h3 class="product-name card-title">Designer Jeans</h3>
+                    <p class="product-description card-text">A must-have in every wardrobe with perfect fit</p>
+                    <p class="product-price card-text fw-bold text-success">$55.99</p>
+                    <button class="btn-add-to-cart btn mt-auto">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="product-card card h-100 border-0 shadow-sm">
+                  <div class="position-relative">
+                    <img src="images/handbag.jpg" alt="Handbag" class="product-img card-img-top lazy">
+                    <span class="product-badge">NEW</span>
+                  </div>
+                  <div class="card-body d-flex flex-column">
+                    <h3 class="product-name card-title">Designer Handbag</h3>
+                    <p class="product-description card-text">Chic and practical accessory for everyday use</p>
+                    <p class="product-price card-text fw-bold text-success">$75.99</p>
+                    <button class="btn-add-to-cart btn mt-auto">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="product-card card h-100 border-0 shadow-sm">
+                  <img src="images/heels.jpg" alt="Heels" class="product-img card-img-top lazy">
+                  <div class="card-body d-flex flex-column">
+                    <h3 class="product-name card-title">Elegant Heels</h3>
+                    <p class="product-description card-text">Elegant and comfortable for special occasions</p>
+                    <p class="product-price card-text fw-bold text-success">$68.99</p>
+                    <button class="btn-add-to-cart btn mt-auto">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <section class="container my-5 text-center">
+          <button id="loadMoreWomen" class="btn btn-primary btn-lg">
+            <i class="bi bi-plus-circle"></i> Load More Products
+          </button>
+          <div id="additionalWomenProducts" class="row mt-4"></div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <footer class="footer-bg py-4 mt-5">
+    <div class="container text-center">
+      <p class="mb-0 fs-5">© 2025 Clothes Shop | Created by Abilmansur & Kairat</p>
+      <button class="btn btn-sm btn-outline-secondary mt-2 copy-btn" data-text="© 2025 Clothes Shop | Created by Abilmansur & Kairat">
+        <i class="bi bi-clipboard"></i> Copy Footer Text
+      </button>
+    </div>
+  </footer>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+
+
+<script>
+document.getElementById('loadMoreWomen').addEventListener('click', function() {
+  const grid = document.querySelector('.products-grid');
+  grid.classList.add('show-all'); 
+
+
+  this.style.display = 'none';
+});
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/advanced-features.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clothes Shop - Registration</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="night-mode-fixes.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+  <style>
+    .registration-popup-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.75);
+      z-index: 9999;
+      animation: fadeIn 0.3s ease;
+      backdrop-filter: blur(8px);
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .registration-popup-overlay.active {
+      display: flex !important;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .registration-popup-container {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 600px;
+      width: 100%;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      animation: slideUp 0.4s ease;
+      margin: auto;
+    }
+
+    .success-popup-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.75);
+      z-index: 10000;
+      animation: fadeIn 0.3s ease;
+      backdrop-filter: blur(8px);
+    }
+
+    .success-popup-overlay.active {
+      display: flex !important;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .success-popup-content {
+      background: white;
+      border-radius: 20px;
+      padding: 50px 40px;
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      animation: zoomIn 0.5s ease;
+    }
+
+    .popup-close-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: transparent;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #666;
+      transition: all 0.3s ease;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .popup-close-btn:hover {
+      background: #f0f0f0;
+      color: #333;
+      transform: rotate(90deg);
+    }
+
+    .success-icon {
+      font-size: 5rem;
+      animation: bounceIn 0.6s ease;
+      display: inline-block;
+    }
+
+    @keyframes confetti-fall {
+      0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #f0f;
+      animation: confetti-fall 3s linear;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(50px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes zoomIn {
+      0% {
+        transform: scale(0.5);
+        opacity: 0;
+      }
+      50% {
+        transform: scale(1.05);
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes bounceIn {
+      0% {
+        transform: scale(0);
+        opacity: 0;
+      }
+      50% {
+        transform: scale(1.2);
+      }
+      70% {
+        transform: scale(0.9);
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideDown {
+      from {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(50px);
+        opacity: 0;
+      }
+    }
+
+    .registration-popup-overlay.hiding .registration-popup-container,
+    .success-popup-overlay.hiding .success-popup-content {
+      animation: slideDown 0.3s ease forwards;
+    }
+
+    body.night-mode .registration-popup-container,
+    body.night-mode .success-popup-content {
+      background-color: #2d2d2d;
+      color: #ffffff;
+    }
+
+    body.night-mode .popup-close-btn {
+      color: #b8b8b8;
+    }
+
+    body.night-mode .popup-close-btn:hover {
+      background: #3d3d3d;
+      color: #ffffff;
+    }
+
+    .show-registration-btn {
+      padding: 15px 40px;
+      font-size: 18px;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+    }
+
+    .show-registration-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0, 123, 255, 0.4);
+    }
+
+    @media (max-width: 768px) {
+      .registration-popup-container {
+        padding: 30px 20px;
+        margin: 20px;
+      }
+
+      .success-popup-content {
+        padding: 40px 30px;
+      }
+
+      .success-icon {
+        font-size: 4rem;
+      }
+    }
+  </style>
+</head>
+<body class="index">
+
+  <div class="scroll-progress"></div>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-3" href="index.html">K&K</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link fs-6 px-3 py-2" href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fs-6 px-3 py-2" href="women.html">Women</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fs-6 px-3 py-2" href="Men.html">Men</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fs-6 px-3 py-2" href="Kids.html">Kids</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active fs-6 px-3 py-2" href="Registration.html">Registration</a>
+        </li>
+      </ul>
+
+      <div class="d-flex align-items-center gap-3">
+        <div class="nav-item">
+          <a class="nav-link fs-6 px-3 py-2 position-relative" href="cart.html">
+            <i class="bi bi-cart3"></i>
+            <span class="cart-badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="display: none;">0</span>
+          </a>
+        </div>
+
+        <div class="position-relative" style="max-width: 200px;">
+          <input type="text" id="globalSearch" class="form-control form-control-sm" placeholder="Search..." style="height: 38px;">
+          <div id="searchSuggestions" class="autocomplete-dropdown"></div>
+        </div>
+
+        <button class="theme-toggle btn btn-outline-dark btn-sm" style="height: 38px; white-space: nowrap; font-size: 14px;">
+          <span class="theme-icon">🌙</span>
+        </button>
+        <div class="datetime text-center ms-2">
+         <div class="date small"></div>
+         <div class="time small"></div>
+        </div>       
+      </div>
+    </div>
+  </div>
+</nav>
+
+  <main class="pt-5" style="margin-top: 100px;">
+    
+  
+    <section class="container my-5 text-center">
+      <h1 class="display-3 fw-bold mb-3">Join K&K Family</h1>
+      <p class="lead fs-4 text-muted mb-5">Create your account and start shopping!</p>
+ 
+      <button class="btn btn-primary btn-lg show-registration-btn" id="showRegistrationBtn">
+        <i class="bi bi-person-plus-fill me-2"></i> Register Now
+      </button>
+    </section>
+
+    <div class="registration-popup-overlay" id="registrationPopup">
+      <div class="registration-popup-container">
+        <button class="popup-close-btn" id="closeRegistrationForm">
+          <i class="bi bi-x-lg"></i>
+        </button>
+        
+        <h2 class="text-center mb-4 fw-bold">Create Account</h2>
+        <p class="text-center text-muted mb-4">Fill in your details to register</p>
+        
+        <form id="subscribeForm">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="firstName" class="form-label fw-semibold">First Name *</label>
+              <input type="text" class="form-control form-control-lg rounded-3" id="firstName" placeholder="John" required>
+              <div class="error-message text-danger small mt-1" id="firstNameError"></div>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+              <label for="lastName" class="form-label fw-semibold">Last Name *</label>
+              <input type="text" class="form-control form-control-lg rounded-3" id="lastName" placeholder="Doe" required>
+              <div class="error-message text-danger small mt-1" id="lastNameError"></div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="email" class="form-label fw-semibold">Email Address *</label>
+            <input type="email" class="form-control form-control-lg rounded-3" id="email" placeholder="you@example.com" required>
+            <div class="error-message text-danger small mt-1" id="emailError"></div>
+          </div>
+
+          <div class="mb-3">
+            <label for="phone" class="form-label fw-semibold">Phone Number</label>
+            <input type="tel" class="form-control form-control-lg rounded-3" id="phone" placeholder="+1 (555) 123-4567">
+            <div class="error-message text-danger small mt-1" id="phoneError"></div>
+          </div>
+
+          <div class="mb-3">
+            <label for="password" class="form-label fw-semibold">Password *</label>
+            <input type="password" class="form-control form-control-lg rounded-3" id="password" placeholder="Minimum 6 characters" required>
+            <div class="error-message text-danger small mt-1" id="passwordError"></div>
+            <div class="form-text small">Password must be at least 6 characters long</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="confirmPassword" class="form-label fw-semibold">Confirm Password *</label>
+            <input type="password" class="form-control form-control-lg rounded-3" id="confirmPassword" placeholder="Confirm your password" required>
+            <div class="error-message text-danger small mt-1" id="confirmPasswordError"></div>
+          </div>
+
+          <div class="mb-4 form-check">
+            <input type="checkbox" class="form-check-input" id="agreeTerms" required>
+            <label class="form-check-label" for="agreeTerms">
+              I agree to the <a href="#" class="text-primary">Terms and Conditions</a>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 py-3 rounded-3 fw-bold fs-5" id="submitBtn">
+            Create Account
+          </button>
+
+
+        </form>
+      </div>
+    </div>
+
+    <div class="success-popup-overlay" id="successPopup">
+      <div class="success-popup-content">
+        <button class="popup-close-btn" id="closeSuccessPopup">
+          <i class="bi bi-x-lg"></i>
+        </button>
+        
+<i class="bi bi-check-circle-fill text-success success-icon"></i>
+<h2 class="fw-bold mt-4 mb-3">Registration Successful!</h2>
+<p class="text-muted fs-5 mb-2">Welcome to K&K!</p>
+<p class="text-muted mb-4">You can now enjoy exclusive offers.</p>
+<button id="closeSuccessBtn" class="btn btn-primary btn-lg px-5 py-3">
+  <i class="bi bi-bag-check me-2"></i> Continue Shopping
+</button>
+      </div>
+    </div>
+
+    <section class="container my-5">
+      <div class="row g-4 text-center">
+        <div class="col-md-4">
+          <div class="p-4 border rounded-4 h-100">
+            <i class="bi bi-truck fs-1 text-primary mb-3"></i>
+            <h4 class="fw-bold">Free Shipping</h4>
+            <p class="text-muted">On orders over $50</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-4 border rounded-4 h-100">
+            <i class="bi bi-percent fs-1 text-success mb-3"></i>
+            <h4 class="fw-bold">Exclusive Deals</h4>
+            <p class="text-muted">Special offers for members</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-4 border rounded-4 h-100">
+            <i class="bi bi-headset fs-1 text-info mb-3"></i>
+            <h4 class="fw-bold">24/7 Support</h4>
+            <p class="text-muted">We're here to help</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer-bg py-4 mt-5">
+    <div class="container text-center">
+      <p class="mb-0 fs-5">© 2025 Clothes Shop | Created by Abilmansur & Kairat</p>
+      <button class="btn btn-sm btn-outline-secondary mt-2 copy-btn" data-text="© 2025 Clothes Shop | Created by Abilmansur & Kairat">
+        <i class="bi bi-clipboard"></i> Copy Footer Text
+      </button>
+    </div>
+  </footer>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+
+  
+  <script>
+    $(document).ready(function() {
+      const $registrationPopup = $('#registrationPopup');
+      const $successPopup = $('#successPopup');
+      const $showRegBtn = $('#showRegistrationBtn');
+      const $closeRegBtn = $('#closeRegistrationForm');
+      const $closeSuccessBtn = $('#closeSuccessPopup, #closeSuccessBtn');
+
+      $showRegBtn.on('click', function() {
+        $registrationPopup.addClass('active');
+        $('body').css('overflow', 'hidden');
+      });
+
+      function closeRegistrationPopup() {
+        $registrationPopup.addClass('hiding');
+        setTimeout(() => {
+          $registrationPopup.removeClass('active hiding');
+          $('body').css('overflow', '');
+        }, 300);
+      }
+      
+      $closeRegBtn.on('click', closeRegistrationPopup);
+
+      $registrationPopup.on('click', function(e) {
+        if ($(e.target).is($registrationPopup)) {
+          closeRegistrationPopup();
+        }
+      });
+
+      function closeSuccessPopup() {
+        $successPopup.addClass('hiding');
+        setTimeout(() => {
+          $successPopup.removeClass('active hiding');
+          $('body').css('overflow', '');
+        }, 300);
+      }
+      
+      $closeSuccessBtn.on('click', closeSuccessPopup);
+      
+      $successPopup.on('click', function(e) {
+        if ($(e.target).is($successPopup)) {
+          closeSuccessPopup();
+        }
+      });
+      
+      $(document).on('keydown', function(e) {
+        if (e.key === 'Escape') {
+          if ($registrationPopup.hasClass('active')) {
+            closeRegistrationPopup();
+          }
+          if ($successPopup.hasClass('active')) {
+            closeSuccessPopup();
+          }
+        }
+      });
+      
+      $('#subscribeForm').on('submit', function(e) {
+        e.preventDefault();
+        
+        const $btn = $('#submitBtn');
+        const originalText = $btn.html();
+        
+        $btn.html(`
+          <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+          Loading...
+        `);
+        $btn.prop('disabled', true);
+
+        setTimeout(() => {
+          $btn.html(originalText);
+          $btn.prop('disabled', false);
+
+          closeRegistrationPopup();
+
+          setTimeout(() => {
+            $successPopup.addClass('active');
+            $('body').css('overflow', 'hidden');
+
+          }, 400);
+
+          $('#subscribeForm')[0].reset();
+          $('.form-control').removeClass('is-invalid is-valid');
+          $('.error-message').text('');
+
+          if (typeof showToast === 'function') {
+            showToast('Registration successful! Welcome to our store!', 'success');
+          }
+        }, 2000);
+      });
+    });
+  </script>
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/form-validation.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/advanced-features.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,371 @@
+/* "Join K&K Family" */
+body.night-mode h1,
+body.night-mode .display-3 {
+  color: #ffffff !important;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+/* "Create your account and start shopping!" */
+body.night-mode .lead {
+  color: #e0e0e0 !important;
+}
+
+/*  "Create Account" */
+body.night-mode h2,
+body.night-mode .card-title {
+  color: #ffffff !important;
+}
+
+/*"Fill in your details to register" */
+body.night-mode .text-muted {
+  color: #b8b8b8 !important;
+}
+
+/* (labels) */
+body.night-mode label,
+body.night-mode .form-label {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+
+body.night-mode .form-text {
+  color: #b8b8b8 !important;
+}
+
+/*  "I agree to..." */
+body.night-mode .form-check-label {
+  color: #ffffff !important;
+}
+
+/*  "Already have an account?" */
+body.night-mode p {
+  color: #e0e0e0 !important;
+}
+
+/* Links */
+body.night-mode a {
+  color: #4ecdc4 !important;
+}
+
+body.night-mode a:hover {
+  color: #6ce0d7 !important;
+}
+
+/* Registration */
+body.night-mode .reg-card {
+  background-color: #2d2d2d !important;
+  border: 1px solid #444 !important;
+}
+
+/* Benefits */
+body.night-mode .border {
+  border-color: #444 !important;
+  background-color: #2d2d2d !important;
+}
+
+body.night-mode h4 {
+  color: #ffffff !important;
+}
+
+/* benefits секции */
+body.night-mode .bi {
+  filter: brightness(1.2);
+}
+
+
+
+/* "Shopping Cart" */
+body.night-mode .display-4 {
+  color: #ffffff !important;
+}
+
+/*  "Your cart is empty" */
+body.night-mode h3 {
+  color: #ffffff !important;
+}
+
+/*  "Add some items to get started!" */
+body.night-mode .text-muted {
+  color: #b8b8b8 !important;
+}
+
+/*  Order Summary */
+body.night-mode .card {
+  background-color: #2d2d2d !important;
+  border-color: #444 !important;
+}
+
+body.night-mode .card-body {
+  background-color: #2d2d2d !important;
+}
+
+/*  "Order Summary" */
+body.night-mode .card-body h4 {
+  color: #ffffff !important;
+}
+
+/* Order Summary (Subtotal, Shipping, Tax, Total) */
+body.night-mode .card-body span {
+  color: #ffffff !important;
+}
+
+body.night-mode .card-body .text-muted {
+  color: #b8b8b8 !important;
+}
+
+/* Total  */
+body.night-mode #total {
+  color: #4ecdc4 !important;
+  font-weight: bold;
+}
+
+/* FREE shipping */
+body.night-mode .text-success {
+  color: #4CAF50 !important;
+}
+
+/* Total */
+body.night-mode .text-primary {
+  color: #4ecdc4 !important;
+}
+
+/* (Secure Checkout, Free Shipping, 30-Day Returns) */
+body.night-mode .bg-light {
+  background-color: #3d3d3d !important;
+}
+
+body.night-mode .bg-light small {
+  color: #ffffff !important;
+}
+
+/* Added to cart */
+body.night-mode .cart-item {
+  background-color: #2d2d2d !important;
+  border-color: #444 !important;
+}
+
+body.night-mode .cart-item h5 {
+  color: #ffffff !important;
+}
+
+body.night-mode .cart-item p {
+  color: #b8b8b8 !important;
+}
+
+/* Bage */
+body.night-mode .badge {
+  background-color: #555 !important;
+  color: #ffffff !important;
+}
+
+/* Price */
+body.night-mode .cart-item .fw-bold {
+  color: #ffffff !important;
+}
+
+
+body.night-mode .quantity-control span {
+  color: #ffffff !important;
+}
+
+/* quality  */
+body.night-mode .quantity-btn {
+  background-color: #3d3d3d !important;
+  border-color: #555 !important;
+  color: #ffffff !important;
+}
+
+body.night-mode .quantity-btn:hover {
+  background-color: #4ecdc4 !important;
+  border-color: #4ecdc4 !important;
+  color: #ffffff !important;
+}
+
+body.night-mode .empty-cart-icon {
+  color: #555 !important;
+}
+
+
+/* Navbar Night Mode */
+body.night-mode .navbar {
+  background-color: #2d2d2d !important;
+}
+
+body.night-mode .navbar-brand {
+  color: #ffffff !important;
+}
+
+body.night-mode .nav-link {
+  color: #e0e0e0 !important;
+}
+
+body.night-mode .nav-link:hover {
+  color: #4ecdc4 !important;
+  background-color: rgba(78, 205, 196, 0.1) !important;
+}
+
+body.night-mode .nav-link.active {
+  color: #4ecdc4 !important;
+  background-color: rgba(78, 205, 196, 0.15) !important;
+}
+
+/* Search navbar */
+body.night-mode #globalSearch {
+  background-color: #3d3d3d !important;
+  color: #ffffff !important;
+  border-color: #555 !important;
+}
+
+body.night-mode #globalSearch::placeholder {
+  color: #b8b8b8 !important;
+}
+
+/* Theme btn */
+body.night-mode .theme-toggle {
+  background-color: #3d3d3d !important;
+  border-color: #555 !important;
+  color: #ffffff !important;
+}
+
+body.night-mode .theme-toggle:hover {
+  background-color: #4ecdc4 !important;
+  border-color: #4ecdc4 !important;
+}
+
+/* Footer */
+body.night-mode footer,
+body.night-mode .footer-bg {
+  background-color: #2d2d2d !important;
+  color: #ffffff !important;
+}
+
+body.night-mode footer p {
+  color: #e0e0e0 !important;
+}
+
+/* Button */
+body.night-mode .btn-primary {
+  background-color: #4ecdc4 !important;
+  border-color: #4ecdc4 !important;
+  color: #ffffff !important;
+}
+
+body.night-mode .btn-primary:hover {
+  background-color: #3dbdb3 !important;
+  border-color: #3dbdb3 !important;
+}
+
+body.night-mode .btn-outline-secondary {
+  border-color: #555 !important;
+  color: #ffffff !important;
+  background-color: transparent !important;
+}
+
+body.night-mode .btn-outline-secondary:hover {
+  background-color: #555 !important;
+  border-color: #666 !important;
+  color: #ffffff !important;
+}
+
+body.night-mode .btn-dark {
+  background-color: #4ecdc4 !important;
+  border-color: #4ecdc4 !important;
+}
+
+body.night-mode .btn-dark:hover {
+  background-color: #3dbdb3 !important;
+  border-color: #3dbdb3 !important;
+}
+
+/* Popup Succces */
+body.night-mode .popup-content {
+  background-color: #2d2d2d !important;
+  color: #ffffff !important;
+  border: 2px solid #444 !important;
+}
+
+body.night-mode .popup-content p {
+  color: #ffffff !important;
+}
+
+body.night-mode .popup-content .text-muted {
+  color: #b8b8b8 !important;
+}
+
+body.night-mode .text-success {
+  color: #4CAF50 !important;
+}
+
+body.night-mode .text-info {
+  color: #4ecdc4 !important;
+}
+
+/* Input promo */
+body.night-mode .input-group .form-control {
+  background-color: #3d3d3d !important;
+  border-color: #555 !important;
+  color: #ffffff !important;
+}
+
+body.night-mode .input-group .btn {
+  background-color: #3d3d3d !important;
+  border-color: #555 !important;
+  color: #ffffff !important;
+}
+
+body.night-mode .input-group .btn:hover {
+  background-color: #4ecdc4 !important;
+  border-color: #4ecdc4 !important;
+}
+
+/*  badge */
+body.night-mode .cart-badge {
+  background-color: #ff4444 !important;
+  color: #ffffff !important;
+}
+
+body.night-mode h1, 
+body.night-mode h2, 
+body.night-mode h3, 
+body.night-mode h4, 
+body.night-mode h5, 
+body.night-mode h6 {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+body.night-mode p,
+body.night-mode span,
+body.night-mode div {
+  color: #e0e0e0 !important;
+}
+
+body.night-mode .fw-bold {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+body.night-mode .small,
+body.night-mode small {
+  color: #cccccc !important;
+}
+
+body.night-mode .popup {
+  background-color: rgba(0, 0, 0, 0.85) !important;
+}
+
+
+body.night-mode .datetime {
+  background-color: #3d3d3d !important;
+  color: #ffffff !important;
+  border-color: #555 !important;
+}
+
+body.night-mode .date {
+  color: #ffffff !important;
+}
+
+body.night-mode .time {
+  color: #e0e0e0 !important;
+}
